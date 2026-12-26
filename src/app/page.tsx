@@ -70,7 +70,7 @@ const jsonLd = {
       category: "Robot joint actuator",
       url: `${u}/`,
       description:
-        "A 40:1 single-stage cycloidal actuator for robot joints: a 5010 outrunner motor, two opposed cycloidal discs and 41 ring pins in a 70 mm housing. Working prototype with FDM-printed PLA parts. Torque, backlash and mass are not yet measured.",
+        "A 40:1 single-stage cycloidal actuator for robot joints: a 5010 outrunner motor, two opposed cycloidal discs and 41 ring pins in a 70 mm housing. Working prototype with FDM-printed PLA parts. On the bench it has lifted 3.02 kg hanging 50 mm from its axis (1.48 N·m) on a drone ESC at 10 V. Peak and continuous torque, backlash and mass are not yet measured.",
       image: [`${u}/og.png`, `${u}/assets/h02_hero_dark.webp`, `${u}/assets/h02_cutaway_dark.webp`],
       brand: { "@type": "Brand", name: site.name },
       manufacturer: { "@id": `${u}/#org` },
@@ -85,6 +85,7 @@ const jsonLd = {
         { "@type": "PropertyValue", name: "Motor", value: "5010 outrunner, 360 KV" },
         { "@type": "PropertyValue", name: "Output interface", value: "6 × M3 on Ø34 mm" },
         { "@type": "PropertyValue", name: "Bearings", value: "2 × 6809ZZ, 2 × 6701-2RS, 13 × MR106-2RS" },
+        { "@type": "PropertyValue", name: "Lifted torque", value: 1.48, unitText: "N·m", description: "3.02 kg hung at 50 mm, lifted past horizontal on 26 December 2026. Drone ESC, 10 V supply. A lower bound, not a peak rating." },
         { "@type": "PropertyValue", name: "Development status", value: "Working prototype, first run 31 October 2026" },
       ],
     },

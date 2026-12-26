@@ -25,7 +25,7 @@
         <div><dt>Housing</dt><dd>Ø70 × 62<small>millimetres, without screw heads</small></dd></div>
         <div><dt>Bearings</dt><dd>17<small>2 × 6809, 2 × 6701, 13 × MR106</small></dd></div>
         <div><dt>Eccentricity</dt><dd>0.65&nbsp;mm<small>two discs, opposed</small></dd></div>
-        <div class="pending"><dt>Peak torque</dt><dd>On the bench<small>results published with the test method</small></dd></div>
+        <div><dt>Lifted torque</dt><dd>1.48&nbsp;<span class="nm">N·m</span><small>3.02&nbsp;kg at 50&nbsp;mm, 10&nbsp;V, drone ESC. Not a peak rating.</small></dd></div>
       </dl>
     </div>
   </section>
@@ -65,15 +65,35 @@
 
   <section class="real" id="run">
     <div class="wrap">
-      <figure><img src="/assets/photo_bench.webp" width="1280" height="960" alt="Photo of the real H-02 on a white desk, with its three motor wires." loading="lazy"><figcaption>The real one, on the desk. Same CAD as every render on this page. Video to follow.</figcaption></figure>
-      <div style="display:grid;gap:18px">
-        <h2>Where it stands.</h2>
-        <ol class="log">
-          <li class="done"><span class="when">31 Oct 2026</span><span>First full assembly runs under motor power, with the cap on.</span></li>
-          <li><span class="when">Now</span><span>Torque, backlash and mass on the bench, with a torque arm and a 50&nbsp;kg scale.</span></li>
-          <li><span class="when">Next</span><span>Our own FOC drive: current sensing, encoder input, CAN.</span></li>
-          <li><span class="when">After that</span><span>CAD and bench data published, so anyone can check them.</span></li>
-        </ol>
+      <h2>Where it stands.</h2>
+      <div class="tl" data-timeline>
+        <div class="tl-tabs" role="tablist" aria-label="H-02 timeline">
+          <span class="tl-mark" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tl-t1" aria-controls="tl-p1" aria-selected="false" tabindex="-1"><span class="when">31 Oct 2026</span><span>First run</span></button>
+          <button type="button" role="tab" id="tl-t2" aria-controls="tl-p2" aria-selected="true"><span class="when">26 Dec 2026</span><span>Lifts 3.02&nbsp;kg</span></button>
+          <button type="button" role="tab" id="tl-t3" aria-controls="tl-p3" aria-selected="false" tabindex="-1" class="todo"><span class="when">Next</span><span>Our own drive</span></button>
+          <button type="button" role="tab" id="tl-t4" aria-controls="tl-p4" aria-selected="false" tabindex="-1" class="todo"><span class="when">After that</span><span>Open CAD and data</span></button>
+        </div>
+        <div class="tl-panels">
+          <div class="tl-panel" role="tabpanel" id="tl-p1" aria-labelledby="tl-t1" tabindex="0">
+            <div class="tl-stage"><img src="/assets/photo_bench.webp" width="1280" height="960" alt="Photo of the real H-02 on a white desk, with its three motor wires." loading="lazy"></div>
+            <p class="tl-cap">Photo of the first build, on the desk.</p>
+            <div class="tl-text"><p class="when">31 Oct 2026</p><h3>First full assembly runs.</h3><p>H-02 turns under motor power, with the cap on.</p></div>
+          </div>
+          <div class="tl-panel is-on" role="tabpanel" id="tl-p2" aria-labelledby="tl-t2">
+            <div class="tl-stage"><video data-tl-video src="/assets/h02_lift_web.mp4" poster="/assets/h02_lift_poster.webp" width="960" height="720" muted loop playsinline controls preload="none" aria-label="Silent video: on the bench, the H-02 actuator lifts a 3.02 kg weight hanging 50 mm from its axis, up past horizontal."></video></div>
+            <div class="tl-cap"><span>3.02&nbsp;kg on the arm, 50&nbsp;mm from the axis.</span><button class="ghost" type="button" data-tl-play aria-label="Play video" hidden>Play</button></div>
+            <div class="tl-text"><p class="when">26 Dec 2026</p><h3>Lifts 3.02&nbsp;kg.</h3><p>The weight hangs 50&nbsp;mm from the axis. With the arm level, that is 1.48&nbsp;<span class="nm">N·m</span>. H-02 raised it past horizontal at least four times, on a drone ESC and a 10&nbsp;V supply.</p><p>This is a load it lifted, not a peak rating. Peak and continuous torque, backlash and mass are still to be measured.</p></div>
+          </div>
+          <div class="tl-panel" role="tabpanel" id="tl-p3" aria-labelledby="tl-t3" tabindex="0">
+            <div class="tl-stage tl-none"><p>Nothing to show yet.</p></div>
+            <div class="tl-text"><p class="when">Next</p><h3>Our own FOC drive.</h3><p>Current sensing, an encoder input and CAN, in place of the drone ESC. In development.</p></div>
+          </div>
+          <div class="tl-panel" role="tabpanel" id="tl-p4" aria-labelledby="tl-t4" tabindex="0">
+            <div class="tl-stage tl-none"><p>Nothing to show yet.</p></div>
+            <div class="tl-text"><p class="when">After that</p><h3>CAD and bench data, published.</h3><p>So anyone can check them.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -82,8 +102,8 @@
     <section class="ds-head" aria-labelledby="ds-title">
       <div class="wrap">
         <h2 id="ds-title">H-02 datasheet</h2>
-        <p class="lead">Design values from the build CAD. Measured values go in with the test method once the bench runs finish.</p>
-        <p class="doc">HM-H02-DS · Rev A<br>12 Nov 2026 · Prototype</p>
+        <p class="lead">Design values from the build CAD. Measured values are listed with how we measured them.</p>
+        <p class="doc">HM-H02-DS · Rev B<br>26 Dec 2026 · Prototype</p>
       </div>
     </section>
 
@@ -152,9 +172,11 @@
               <tr><td>Housing screws</td><td>4 × M3 × 55 on Ø64</td><td>Through the whole stack</td></tr>
               <tr><td>Bearings</td><td><span class="nb">2 × 6809ZZ,</span> <span class="nb">2 × 6701-2RS,</span> <span class="nb">13 × MR106-2RS</span></td><td>Main, eccentric, 12 rollers + 1 centre</td></tr>
               <tr><td>Printed parts</td><td>9 parts, PLA, FDM</td><td>Printed on a Bambu Lab A1</td></tr>
-              <tr><td>Peak torque</td><td><span class="pend">measuring</span></td><td>Torque arm and 50 kg scale</td></tr>
-              <tr><td>Backlash</td><td><span class="pend">measuring</span></td><td>Bench, output locked</td></tr>
-              <tr><td>Mass</td><td><span class="pend">weighing</span></td><td>Full assembly with motor</td></tr>
+              <tr><td>Lifted torque</td><td>1.48 <span class="nm">N·m</span></td><td>3.02 kg hung at 50 mm, 10 V, drone ESC. A load it lifted, not its limit.</td></tr>
+              <tr><td>Unpowered friction</td><td>0.64 <span class="nm">N·m</span></td><td>Load at 100 mm that starts the output turning, mean of 3</td></tr>
+              <tr><td>Peak and continuous torque</td><td><span class="pend">not measured yet</span></td><td>The lift above is a lower bound</td></tr>
+              <tr><td>Backlash</td><td><span class="pend">not measured yet</span></td><td>Bench, output locked</td></tr>
+              <tr><td>Mass</td><td><span class="pend">not measured yet</span></td><td>Full assembly with motor</td></tr>
               <tr><td>Drive</td><td>Hobby ESC today</td><td>Hirak FOC drive in development</td></tr>
             </tbody>
           </table>
@@ -183,7 +205,7 @@
               <div><dt>No-load output</dt><dd><span data-o="rpm">100</span> <small>rpm</small></dd></div>
               <div><dt>Motor current</dt><dd><span data-o="amps">7.8</span> <small>A</small></dd></div>
             </dl>
-            <p class="note">Kt ≈ 8.27 / KV = <span class="mono" data-o="kt">0.0230</span> N·m/A. These are estimates from the motor's datasheet constants, not measurements of H-02. The printed housing will limit torque before the motor does; the bench test will tell us where.</p>
+            <p class="note">Kt ≈ 8.27 / KV = <span class="mono" data-o="kt">0.0230</span> N·m/A. These are estimates from the motor's datasheet constants, not measurements of H-02. The printed housing will limit torque before the motor does; more bench tests will tell us where.</p>
           </div>
         </div>
       </div>
@@ -222,8 +244,8 @@
     <div class="wrap">
       <div class="rail"><span class="no">FAQ</span><h2>Questions about H-02</h2><span>Short answers, written by us.</span></div>
       <div class="faq">
-        <details><summary>What is H-02?</summary><p>H-02 is our cycloidal actuator. A 5010 outrunner motor drives two cycloidal discs inside a ring of 41 pins, for a 40:1 reduction. The housing is Ø70 × 62 mm and printed in PLA. It is built and running, and we are measuring it on the bench now.</p></details>
-        <details><summary>How much torque does it make?</summary><p>Torque, backlash and mass are on the bench now. We will publish the numbers together with how we measured them, so they can be checked. What we know from the design: 40:1 ratio, 0.65 mm eccentricity, two discs offset by half a lobe, and 17 bearings.</p></details>
+        <details><summary>What is H-02?</summary><p>H-02 is our cycloidal actuator. A 5010 outrunner motor drives two cycloidal discs inside a ring of 41 pins, for a 40:1 reduction. The housing is Ø70 × 62 mm and printed in PLA. It is a working prototype. On the bench it has lifted 3.02 kg hanging 50 mm from its axis.</p></details>
+        <details><summary>How much torque does it make?</summary><p>So far it has lifted 1.48 <span class="nm">N·m</span>. On 26 December 2026 it raised a 3.02 kg weight hanging 50 mm from its axis, past horizontal, at least four times. It ran on a drone ESC and a 10 V supply. The figure is the weight times the arm at horizontal: 3.02 × 9.81 × 0.05. It is a load H-02 has lifted, not a peak or continuous rating. We have not measured those yet, nor speed, efficiency, backlash or mass.</p></details>
         <details><summary>Can I buy one?</summary><p>H-02 is a working prototype, not a catalogue product yet. For research and student projects we can build a small number on request. Tell us what your joint needs (torque, speed, size, voltage) and we will say honestly what we can do and when.</p></details>
         <details><summary>Can you build a custom actuator?</summary><p>We can look at it. Send us the joint's peak and continuous torque, top speed, size limit, supply voltage and how you talk to it (CAN, RS-485, PWM). We reply with a proposal or with the reasons it will not work.</p></details>
         <details><summary>Do you help student projects?</summary><p>We like student and lab projects, since that is where we come from. Write to us with what you are building and what each joint needs. We read every message.</p></details>
@@ -265,15 +287,16 @@
     <div class="cell"><span class="lbl">Company</span><a class="brand" href="/"><svg class="mark" viewBox="8 8 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M52.80 32.00L52.96 32.81L53.23 33.29L53.45 33.58L53.63 33.80L53.81 34.01L53.98 34.23L54.15 34.49L54.32 34.78L54.48 35.12L54.62 35.51L54.74 35.94L54.82 36.40L54.87 36.90L54.86 37.41L54.80 37.94L54.70 38.46L54.54 38.97L54.33 39.47L54.08 39.93L53.80 40.35L53.49 40.74L53.17 41.07L52.84 41.35L52.51 41.58L52.20 41.77L51.90 41.92L51.62 42.03L51.36 42.12L51.10 42.20L50.82 42.29L50.44 42.44L49.91 42.78L49.38 43.46L49.17 44.19L49.16 44.68L49.20 45.01L49.24 45.28L49.27 45.55L49.29 45.84L49.29 46.16L49.26 46.51L49.20 46.89L49.10 47.30L48.96 47.73L48.76 48.16L48.52 48.60L48.22 49.02L47.88 49.43L47.49 49.80L47.07 50.14L46.63 50.43L46.16 50.67L45.70 50.86L45.23 51.00L44.79 51.09L44.36 51.14L43.97 51.15L43.61 51.13L43.29 51.09L43.01 51.03L42.74 50.96L42.48 50.89L42.17 50.81L41.73 50.74L41.02 50.79L40.23 51.17L39.76 51.66L39.54 52.03L39.40 52.31L39.29 52.56L39.16 52.80L39.02 53.06L38.84 53.33L38.61 53.61L38.34 53.90L38.03 54.19L37.66 54.47L37.25 54.73L36.79 54.95L36.30 55.14L35.79 55.28L35.26 55.37L34.73 55.41L34.20 55.40L33.68 55.34L33.19 55.24L32.74 55.10L32.33 54.93L31.96 54.73L31.63 54.53L31.35 54.31L31.12 54.11L30.92 53.91L30.74 53.71L30.55 53.50L30.32 53.25L29.92 52.93L29.20 52.62L28.35 52.60L27.77 52.79L27.43 52.98L27.18 53.13L26.95 53.27L26.71 53.41L26.44 53.54L26.13 53.67L25.78 53.79L25.38 53.88L24.95 53.94L24.48 53.97L23.99 53.94L23.48 53.87L22.97 53.75L22.47 53.58L21.98 53.36L21.51 53.09L21.08 52.79L20.69 52.45L20.35 52.10L20.06 51.73L19.82 51.36L19.62 51.00L19.48 50.66L19.37 50.34L19.29 50.04L19.23 49.77L19.19 49.50L19.15 49.22L19.07 48.85L18.85 48.31L18.32 47.67L17.61 47.29L17.08 47.19L16.73 47.17L16.45 47.17L16.18 47.16L15.90 47.15L15.59 47.11L15.25 47.04L14.88 46.93L14.50 46.78L14.10 46.59L13.69 46.34L13.29 46.05L12.91 45.70L12.55 45.31L12.23 44.88L11.95 44.42L11.71 43.94L11.53 43.45L11.40 42.96L11.32 42.48L11.28 42.02L11.29 41.59L11.33 41.19L11.40 40.83L11.48 40.51L11.58 40.23L11.68 39.98L11.79 39.73L11.91 39.45L12.05 39.06L12.13 38.40L11.93 37.56L11.51 36.96L11.15 36.65L10.88 36.46L10.65 36.31L10.43 36.16L10.20 35.98L9.96 35.77L9.71 35.52L9.46 35.22L9.22 34.87L8.99 34.48L8.79 34.04L8.63 33.57L8.50 33.06L8.43 32.54L8.40 32.00L8.43 31.46L8.50 30.94L8.63 30.43L8.79 29.96L8.99 29.52L9.22 29.13L9.46 28.78L9.71 28.48L9.96 28.23L10.20 28.02L10.43 27.84L10.65 27.69L10.88 27.54L11.15 27.35L11.51 27.04L11.93 26.44L12.13 25.60L12.05 24.94L11.91 24.55L11.79 24.27L11.68 24.02L11.58 23.77L11.48 23.49L11.40 23.17L11.33 22.81L11.29 22.41L11.28 21.98L11.32 21.52L11.40 21.04L11.53 20.55L11.71 20.06L11.95 19.58L12.23 19.12L12.55 18.69L12.91 18.30L13.29 17.95L13.69 17.66L14.10 17.41L14.50 17.22L14.88 17.07L15.25 16.96L15.59 16.89L15.90 16.85L16.18 16.84L16.45 16.83L16.73 16.83L17.08 16.81L17.61 16.71L18.32 16.33L18.85 15.69L19.07 15.15L19.15 14.78L19.19 14.50L19.23 14.23L19.29 13.96L19.37 13.66L19.48 13.34L19.62 13.00L19.82 12.64L20.06 12.27L20.35 11.90L20.69 11.55L21.08 11.21L21.51 10.91L21.98 10.64L22.47 10.42L22.97 10.25L23.48 10.13L23.99 10.06L24.48 10.03L24.95 10.06L25.38 10.12L25.78 10.21L26.13 10.33L26.44 10.46L26.71 10.59L26.95 10.73L27.18 10.87L27.43 11.02L27.77 11.21L28.35 11.40L29.20 11.38L29.92 11.07L30.32 10.75L30.55 10.50L30.74 10.29L30.92 10.09L31.12 9.89L31.35 9.69L31.63 9.47L31.96 9.27L32.33 9.07L32.74 8.90L33.19 8.76L33.68 8.66L34.20 8.60L34.73 8.59L35.26 8.63L35.79 8.72L36.30 8.86L36.79 9.05L37.25 9.27L37.66 9.53L38.03 9.81L38.34 10.10L38.61 10.39L38.84 10.67L39.02 10.94L39.16 11.20L39.29 11.44L39.40 11.69L39.54 11.97L39.76 12.34L40.23 12.83L41.02 13.21L41.73 13.26L42.17 13.19L42.48 13.11L42.74 13.04L43.01 12.97L43.29 12.91L43.61 12.87L43.97 12.85L44.36 12.86L44.79 12.91L45.23 13.00L45.70 13.14L46.16 13.33L46.63 13.57L47.07 13.86L47.49 14.20L47.88 14.57L48.22 14.98L48.52 15.40L48.76 15.84L48.96 16.27L49.10 16.70L49.20 17.11L49.26 17.49L49.29 17.84L49.29 18.16L49.27 18.45L49.24 18.72L49.20 18.99L49.16 19.32L49.17 19.81L49.38 20.54L49.91 21.22L50.44 21.56L50.82 21.71L51.10 21.80L51.36 21.88L51.62 21.97L51.90 22.08L52.20 22.23L52.51 22.42L52.84 22.65L53.17 22.93L53.49 23.26L53.80 23.65L54.08 24.07L54.33 24.53L54.54 25.03L54.70 25.54L54.80 26.06L54.86 26.59L54.87 27.10L54.82 27.60L54.74 28.06L54.62 28.49L54.48 28.88L54.32 29.22L54.15 29.51L53.98 29.77L53.81 29.99L53.63 30.20L53.45 30.42L53.23 30.71L52.96 31.19ZM25 32a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/></svg><span>Hirak Motion</span></a><span>Robot actuators, designed and built in India.</span></div>
     <div class="cell"><span class="lbl">Contact</span><a class="addr" href="mailto:hello@hirakmotion.com">hello@hirakmotion.com</a></div>
     <div class="cell"><span class="lbl">Follow</span><a href="https://x.com/hirakmotion">X</a><a href="https://github.com/hirakmotion">GitHub</a><a href="https://www.linkedin.com/company/hirakmotion">LinkedIn</a><a href="https://www.youtube.com/@hirakmotion">YouTube</a></div>
-    <div class="cell"><span class="lbl">Document</span><span class="mono">HM-H02-DS Rev A</span><span>12 Nov 2026</span></div>
+    <div class="cell"><span class="lbl">Document</span><span class="mono">HM-H02-DS Rev B</span><span>26 Dec 2026</span></div>
     <p class="legal"><span>© 2026 Hirak Motion</span><a href="#main">Back to top</a></p>
   </div>
 </footer>
-<noscript><style>.x{height:auto}.x-stick{position:static;height:auto}.cy canvas,[data-c=play],.calc .fields{display:none}</style></noscript>
+<noscript><style>.x{height:auto}.x-stick{position:static;height:auto}.cy canvas,[data-c=play],.calc .fields,.tl-tabs,.tl-none{display:none}.tl-panels{gap:48px}.tl-panel{grid-area:auto;visibility:visible}.tl-stage,.tl-cap,.tl-text{opacity:1}.tl-text .when{display:block}</style></noscript>
 <script defer src="/js/send.js"></script>
 <script defer src="/js/explode.js"></script>
 <script defer src="/js/cycloid.js"></script>
 <script defer src="/js/chat.js"></script>
 <script defer src="/js/rfq.js"></script>
 <script defer src="/js/nav.js"></script>
+<script defer src="/js/timeline.js"></script>
 <script type="module" src="/js/viewer3d.js"></script>
