@@ -70,7 +70,7 @@ const jsonLd = {
       category: "Robot joint actuator",
       url: `${u}/`,
       description:
-        "A 40:1 single-stage cycloidal actuator for robot joints: a 5010 outrunner motor, two opposed cycloidal discs and 41 ring pins in a 70 mm housing. Working prototype with FDM-printed PLA parts. On the bench it has lifted 3.02 kg hanging 50 mm from its axis (1.48 N·m) on a drone ESC at 10 V. Backlash is about 0.4°, measured once by hand with a ruler. Peak and continuous torque and mass are not yet measured.",
+        "A 40:1 single-stage cycloidal actuator for robot joints: a 5010 outrunner motor, two opposed cycloidal discs and 41 ring pins in a 70 mm housing. Working prototype with FDM-printed PLA parts. On the bench it has lifted 3.02 kg hanging 50 mm from its axis (1.48 N·m) on a drone ESC at 10 V. Backlash is about 0.4°, measured once by hand with a ruler. It weighs 290 g with its motor. Peak and continuous torque are not yet measured.",
       image: [`${u}/og.png`, `${u}/assets/h02_hero_dark.webp`, `${u}/assets/h02_cutaway_dark.webp`],
       brand: { "@type": "Brand", name: site.name },
       manufacturer: { "@id": `${u}/#org` },
