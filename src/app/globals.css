@@ -108,16 +108,20 @@ p{margin:0}
 .real h2{font-size:clamp(26px,3vw,36px)}
 .tl{display:grid;gap:clamp(24px,3vw,36px);margin-top:clamp(24px,3vw,36px)}
 .tl .when{font-size:14px;color:var(--fg-2);font-variant-numeric:tabular-nums}
-.tl-tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tl-tabs button{position:relative;display:grid;gap:2px;align-content:start;min-height:64px;padding:22px 12px 6px 0;font:500 15.5px/1.3 var(--f);text-align:left;color:var(--fg-2);background:none;border:0;cursor:pointer;transition:color .15s var(--ease)}
-.tl-tabs button::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid #4a4d51}
-.tl-tabs button::after{content:"";position:absolute;left:0;top:2px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;background:var(--fg-3)}
-.tl-tabs button:nth-of-type(n+2)::before{border-top-style:dashed}
+.tl-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* three stops: left edge, middle, right edge. The rule runs from the first to the last; dashed = not done yet */
+.tl-tabs::before,.tl-tabs::after{content:"";position:absolute;top:6px;left:0;width:50%;border-top:1px solid #4a4d51}
+.tl-tabs::after{left:50%;border-top-style:dashed}
+.tl-tabs button{position:relative;display:grid;gap:2px;align-content:start;min-height:64px;padding:22px 0 6px;font:500 15.5px/1.3 var(--f);text-align:left;color:var(--fg-2);background:none;border:0;cursor:pointer;transition:color .15s var(--ease)}
+.tl-tabs button::after{content:"";position:absolute;z-index:1;left:0;top:2px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;background:var(--fg-3)}
+.tl-tabs button:nth-of-type(2){text-align:center}.tl-tabs button:nth-of-type(2)::after{left:calc(50% - 4.5px)}
+.tl-tabs button:nth-of-type(3){text-align:right}.tl-tabs button:nth-of-type(3)::after{left:auto;right:0}
 .tl-tabs .todo::after{background:var(--sheet-n);border:1px solid var(--fg-3)}
 .tl-tabs button:hover,.tl-tabs button[aria-selected=true]{color:var(--fg)}
 .tl-tabs button[aria-selected=true] .when{color:var(--acc)}
-.tl-mark{position:absolute;z-index:1;left:0;top:0;width:25%;height:13px;pointer-events:none;transform:translateX(100%);transition:transform .35s var(--ease)}
-.tl-mark::before{content:"";display:block;width:13px;height:13px;margin-left:-2px;border-radius:50%;background:var(--acc)}
+/* as wide as the rule and parked to its left with the dot on its right end, so translateX(0/50/100%) never widens the page */
+.tl-mark{position:absolute;z-index:2;right:calc(100% - 11px);top:0;width:calc(100% - 9px);height:13px;pointer-events:none;transform:translateX(50%);transition:transform .35s var(--ease)}
+.tl-mark::before{content:"";display:block;width:13px;height:13px;margin-left:auto;border-radius:50%;background:var(--acc)}
 .tl-panels{display:grid}
 .tl-panel{grid-area:1/1;min-width:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:10px clamp(24px,4vw,56px);visibility:hidden;transition:visibility 0s .25s}
 .tl-panel.is-on{z-index:1;visibility:visible;transition:none}
@@ -127,7 +131,25 @@ p{margin:0}
 .is-on>.tl-stage,.is-on>.tl-cap,.is-on>.tl-text{opacity:1;transition:opacity .25s ease-out}
 .tl-stage img,.tl-stage video{display:block;width:100%;height:100%;object-fit:cover}
 .tl-stage img{filter:brightness(.92)}
-.tl-none{display:grid;place-content:center;border:1px solid var(--night-line);font-size:15.5px;color:var(--fg-3)}
+/* "We're cooking": a line drawing straight on the page colour. Steam and flame move only while JS sets .is-live */
+.tl-draw{background:var(--sheet-n)}
+.cook{display:block;width:100%;height:100%;fill:none;stroke:var(--fg);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.cook .ck-bg{fill:var(--sheet-n);stroke:none}
+.cook .ck-m{stroke-width:2.4}.cook .ck-d{stroke-width:2}
+.cook .ck-f{stroke:var(--fg-3);stroke-width:2}
+.cook .ck-dot{fill:var(--fg);stroke:none}
+.cook .ck-t{stroke:var(--acc);stroke-width:2}
+.cook .ck-pad{fill:var(--acc);stroke:none}.cook .ck-hole{fill:var(--sheet-n);stroke:none}
+.cook .ck-flame{stroke:var(--acc);transform-box:fill-box;transform-origin:50% 100%}
+.cook .ck-steam{stroke:var(--fg-3);stroke-width:2.6;opacity:.75}
+.cook.is-live .ck-steam{animation:ck-steam 7s linear -2.4s infinite}
+.cook.is-live .ck-steam:nth-of-type(2n){animation-duration:8.5s;animation-delay:-5.6s}
+.cook.is-live .ck-steam:last-child{animation-duration:7.8s;animation-delay:-4s}
+.cook.is-live .ck-flame{animation:ck-flame 1.3s ease-in-out infinite alternate}
+.cook.is-live .ck-flame:nth-child(2n){animation-duration:1.7s;animation-delay:-.8s}
+.cook.is-live .ck-flame:nth-child(3n){animation-duration:1.5s;animation-delay:-.4s}
+@keyframes ck-steam{0%{opacity:0;transform:translateY(14px)}35%,60%{opacity:.8}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes ck-flame{from{transform:scaleY(.9) skewX(-2.5deg);opacity:.85}to{transform:scaleY(1.05) skewX(2.5deg);opacity:1}}
 .tl-cap{grid-column:1;display:flex;justify-content:space-between;align-items:start;gap:12px;font-size:13.5px;color:var(--fg-2)}
 .tl-cap .ghost{flex:none;min-width:76px;min-height:44px}
 .tl-cap .ghost[hidden]{display:none}
@@ -137,7 +159,7 @@ p{margin:0}
 @media (max-width:860px){
   .tl-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start}
   .tl-text{grid-column:1;grid-row:auto;margin-top:10px}
-  .tl-tabs button{font-size:14px;padding-right:8px}.tl .tl-tabs .when{font-size:13px}
+  .tl-tabs button{font-size:14px}.tl .tl-tabs .when{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.tl *,.tl .tl-panel{transition:none!important}}
 
